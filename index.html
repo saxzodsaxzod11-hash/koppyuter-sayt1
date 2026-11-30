@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANDIJON KOMPYUTER OLAMI — Premium Texnologiyalar Do'koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Yuqori aloqa paneli -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-contacts">
+        <a href="tel:+998880494882" class="top-link">📞 88-049-48-82</a>
+        <a href="https://t.me/shukhratovich_21_" target="_blank" rel="noopener noreferrer" class="top-link">✈️ @shukhratovich_21_</a>
+      </div>
+      <div class="top-badge">Andijon bo'ylab tezkor yetkazib berish va rasmiy kafolat!</div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar glass">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" onclick="navigateTo('home')">
+        <div class="logo-icon">AK</div>
+        <div class="logo-text">
+          <span class="logo-title">ANDIJON</span>
+          <span class="logo-sub">KOMPYUTER OLAMI</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" onclick="navigateTo('home')">Bosh sahifa</a>
+        <a href="#catalog" onclick="filterByNav('Kompyuterlar')">Kompyuterlar</a>
+        <a href="#catalog" onclick="filterByNav('Noutbuklar')">Noutbuklar</a>
+        <a href="#catalog" onclick="filterByNav('Ehtiyot qismlar')">Kompyuter ehtiyot qismlari</a>
+        <a href="#catalog" onclick="filterByNav('Aksessuarlar')">Aksessuarlar</a>
+        <a href="#about" onclick="navigateTo('about')">Biz haqimizda</a>
+        <a href="#contact" onclick="navigateTo('contact')">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Mavzuni o'zgartirish" onclick="toggleTheme()">☀️</button>
+        <button class="icon-btn" title="Sevimlilar" onclick="openWishlistModal()">
+          ❤️ <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" title="Savatcha" onclick="toggleCart()">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-outline btn-sm" id="authBtn" onclick="openAuthModal()">Kirish</button>
+        <button class="btn btn-glow btn-sm" id="adminBtn" onclick="openAdminModal()">Admin</button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="pill">⚡ YANGI AVLOD TEXNOLOGIYALARI 2026</span>
+        <h1 class="hero-title">KELAJAGINGIZNI <span class="gradient-text">BIZ BILAN</span> YARATING!</h1>
+        <p class="hero-subtitle">
+          Andijondagi eng yirik va ishonchli kompyuter texnikalari markazi. Kuchli gaming tizimlar, professional noutbuklar va original ehtiyot qismlar rasmiy kafolat bilan.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn btn-glow btn-lg">XARID QILISH</a>
+          <a href="#about" class="btn btn-outline btn-lg">BATAFSIL</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>5,000+</h3>
+            <p>Mamnun mijozlar</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Original mahsulotlar</p>
+          </div>
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Texnik qo'llab-quvvatlash</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="pc-card glass">
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80" alt="3D Gaming PC" />
+          <div class="pc-floating-tag">
+            <span>🔥 RTX 4090 / i9-14900K</span>
+            <strong>Ultra FPS Kafolati</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAHSULOTLAR KATALOGI -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Mahsulotlar Katalogi</h2>
+          <p class="section-desc">Barcha toifadagi zamonaviy kompyuter va ehtiyot qismlar</p>
+        </div>
+
+        <div class="catalog-controls">
+          <input type="text" id="searchInput" class="input" placeholder="Mahsulot qidirish..." oninput="renderProducts()" />
+          <select id="sortSelect" class="input" onchange="renderProducts()">
+            <option value="default">Saralash: Standart</option>
+            <option value="price-asc">Narx: Arzondan qimmatga</option>
+            <option value="price-desc">Narx: Qimmatdan arzonga</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Kategoriyalar filtri -->
+      <div class="category-bar" id="categoryBar"></div>
+
+      <!-- Mahsulotlar ro'yxati -->
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- Sahifalash (Pagination) -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <!-- BIZ HAQIMIZDA & FAQ -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="about-grid">
+        <div class="glass card-pad">
+          <h2 class="section-title">Nega aynan ANDIJON KOMPYUTER OLAMI?</h2>
+          <p class="text-muted">
+            Biz mijozlarimizga faqat sinovdan o'tgan, jahon brendlarining (ASUS ROG, MSI, Gigabyte, Apple, Lenovo, Dell) rasmiy mahsulotlarini taqdim etamiz. Har bir yig'ilgan kompyuter maxsus stress-testlardan o'tkaziladi.
+          </p>
+          <ul class="feature-list">
+            <li>✅ 1 yildan 3 yilgacha rasmiy servis kafolati</li>
+            <li>✅ Bepul dasturiy ta'minot va Windows o'rnatib berish</li>
+            <li>✅ Muddatli to'lov (Bo'lib to'lash) imkoniyati</li>
+            <li>✅ Andijon shahar ichida bepul yetkazib berish</li>
+          </ul>
+        </div>
+
+        <div class="glass card-pad">
+          <h3 class="card-heading">Ko'p beriladigan savollar (FAQ)</h3>
+          <div class="faq-item">
+            <strong>Kafolat muddati qancha?</strong>
+            <p>Barcha yangi kompyuter va noutbuklar uchun 12 oydan 36 oygacha rasmiy kafolat beriladi.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Viloyatlarga yetkazib berish bormi?</strong>
+            <p>Ha, O'zbekistonning barcha viloyatlariga BTS va Fargo pochta xizmatlari orqali yetkazib beramiz.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Buyurtma asosida kompyuter yig'ib berasizmi?</strong>
+            <p>Albatta! Byudjetingiz va vazifangizga mos optimal konfiguratsiyani bepul hisoblab beramiz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALOQA BO'LIMI -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-card glass">
+        <div>
+          <h2 class="section-title">Biz bilan bog'laning</h2>
+          <p class="section-desc">Savollaringiz bormi? Mutaxassislarimiz sizga yordam berishga tayyor!</p>
+          <div class="contact-methods">
+            <a href="tel:+998880494882" class="contact-box">
+              <span class="c-icon">📞</span>
+              <div>
+                <small>Telefon raqam</small>
+                <strong>88-049-48-82</strong>
+              </div>
+            </a>
+            <a href="https://t.me/shukhratovich_21_" target="_blank" rel="noopener noreferrer" class="contact-box">
+              <span class="c-icon">✈️</span>
+              <div>
+                <small>Telegram menejer</small>
+                <strong>@shukhratovich_21_</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <input type="text" class="input" placeholder="Ismingiz" required />
+          <input type="tel" class="input" placeholder="+998 88 049 48 82" required />
+          <textarea class="input" rows="3" placeholder="Xabaringiz yoki qiziqtirgan kompyuter modeli..." required></textarea>
+          <button type="submit" class="btn btn-glow">Xabar yuborish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo-text">
+          <span class="logo-title">ANDIJON KOMPYUTER OLAMI</span>
+        </div>
+        <p class="text-muted">© 2026 Barcha huquqlar himoyalangan.</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+998880494882">📞 88-049-48-82</a>
+        <a href="https://t.me/shukhratovich_21_" target="_blank" rel="noopener noreferrer">✈️ Telegram: @shukhratovich_21_</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SAVATCHA DRAWER -->
+  <div class="drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer glass" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>🛒 Savatcha</h3>
+      <button class="icon-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Jami summa:</span>
+        <strong id="cartTotal">0 so'm</strong>
+      </div>
+      <button class="btn btn-glow w-full" onclick="openCheckoutModal()">Buyurtmani rasmiylashtirish</button>
+    </div>
+  </aside>
+
+  <!-- UMUMIY MODAL OYNA (Batafsil, Kirish, Checkout, Admin) -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal-box glass" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST BILDIRISHNOMA -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
